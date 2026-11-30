@@ -4,9 +4,10 @@ Nightzuku lets compatible Android apps request elevated system access through a 
 
 - [Install and start Nightzuku](Getting-Started)
 - [Manage app access](App-Access)
+- [Automation and intents](Automation-and-Intents)
 - [Troubleshoot startup and app connections](Troubleshooting)
 - [Verify releases and report security issues](Verification-and-Reporting)
 
 Phone, tablet, Android TV, and Wear OS interfaces are available. Startup options depend on your Android version, device, and whether root is available.
 
-ADB Modules, their WebUI, and the module catalog are absent from the current development branch. Older releases may still include them.
+ADB Modules and LPE Connectors have been removed from the current development branch. Older releases may still include them.

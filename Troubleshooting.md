@@ -7,6 +7,7 @@
 | Wireless pairing succeeds but Start fails | Keep Wireless debugging enabled and stay on Wi-Fi. On Android 17 or later, allow Local Network access if prompted. Use the computer startup method if the device blocks on-device wireless connections. |
 | An app does not see Nightzuku | Confirm the service is running, review its permission in **Authorized Apps**, and check whether legacy compatibility is enabled. Some Shizuku clients also require the separate compatibility stub. |
 | Service stops after restarting the device | Start it again. Review **Settings → Startup** if you enabled Start on boot. |
+| Automation intent returns `HMAC_REQUIRED` or `RATE_LIMITED` | Open **Settings → Automation & Intents**, check **Require HMAC-SHA256** and the key's scopes/settings, and tap **Reload** to clear lockouts. |
 | An update will not install | Check that the APK is for the same package variant and has the same signing certificate as your installed copy. |
 
-For a public bug report, provide the Nightzuku build, Android version, device model, startup method, and steps to reproduce. Include relevant Smart Logs if available, after removing private information. Use the [security policy](https://github.com/kerneldroid/Nightzuku/blob/dev/SECURITY.md) for vulnerabilities.
+For a public bug report, provide the Nightzuku build, Android version, device model, startup method, and steps to reproduce. Include relevant Debug Logs if available, after removing private information. Use the [security policy](https://github.com/kerneldroid/Nightzuku/blob/dev/SECURITY.md) for vulnerabilities.

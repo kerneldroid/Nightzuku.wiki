@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Getting started](Getting-Started)
 - [App access](App-Access)
+- [Automation and intents](Automation-and-Intents)
 - [Troubleshooting](Troubleshooting)
 - [Verification and reporting](Verification-and-Reporting)
