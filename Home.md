@@ -3,6 +3,7 @@
 Nightzuku lets compatible Android apps request elevated system access through a service you start. On an unrooted device, the service uses Android Debug Bridge (ADB) permissions. On a rooted device, you can choose to run it with root permissions.
 
 - [Install and start Nightzuku](Getting-Started)
+- [Googlebook compatibility](Getting-Started#googlebook-experimental)
 - [Manage app access](App-Access)
 - [Automation and intents](Automation-and-Intents)
 - [Troubleshoot startup and app connections](Troubleshooting)

@@ -6,6 +6,12 @@ Download the standard `nightzuku-<tag>-release.apk` from [GitHub Releases](https
 
 Try the standard build first. Some compatible apps check for the official Shizuku package ID. In that case, the separate compatibility stub can make Nightzuku discoverable. The stub shares the official Shizuku package ID, so only one can be installed at a time. The stub requires Nightzuku itself.
 
+## Googlebook (experimental)
+
+Googlebook compatibility is experimental on `dev`. The debug build and automated tests passed. The project has no physical Googlebook available, so pairing, startup, and app access still need on-device verification.
+
+Install Nightzuku in your main Android account. If your device offers **Wireless debugging**, use Android's pairing screen and follow the wireless startup steps below. ADB availability depends on the device and its management policy. [Googlebook compatibility details](https://github.com/kerneldroid/Nightzuku/blob/dev/docs/googlebook.md)
+
 ## Start the service
 
 ### Wireless debugging on Android 11 or later
