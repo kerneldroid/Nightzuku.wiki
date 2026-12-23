@@ -31,7 +31,7 @@ It is disabled by default. Enable and manage it in **Settings → Automation & I
 Supported `command` values: `start`, `stop`, `restart`, `toggle`, `status`, `nightdog_enable`, `nightdog_disable`.  
 Optional extras:
 - `mode`: `auto` (default), `root`, or `adb`
-- `pause_nightdog`: `true` (default) or `false` — pauses NightDog when stopping so the watchdog does not fight manual stops.
+- `pause_nightdog`: `true` (default) or `false` — pauses NightDog when stopping so the watchdog does not fight manual stops. Changing the saved NightDog setting also requires the `nightdog` scope (or a privileged Provider caller).
 
 **ADB example (scoped-key mode, when HMAC-only is disabled):**
 
@@ -92,15 +92,15 @@ val running = reply?.getBoolean("running") == true
 
 For challenge-response HMAC via Provider:
 1. Call `"challenge"` → receive `nonce` (single-use, 30 s TTL) and `expires_at`.
-2. Sign canonical payload `"<command>|<timestamp>|<nonce>|<mode>"` with `HMAC-SHA256(client_key)`.
+2. Sign canonical payload `"<command>|<timestamp>|<nonce>|<mode>"` with `HMAC-SHA256(client_key)`. When explicitly sending `pause_nightdog=false` with `stop`, `restart`, or `toggle`, append `|pause_nightdog=false`.
 3. Call `"execute"` with `command`, `mode`, `key_id`, `timestamp`, `nonce`, and lowercase hex `signature`.
 
 ### 3. HMAC-SHA256 Broadcast Intents
 
 For apps or scripts sending `kerneldroid.nightzuku.action.CONTROL`:
 - Extras: `command`, `mode` (optional, default `auto`), `key_id`, `timestamp` (epoch seconds, `±60 s` window), `nonce` (unique, `≥ 8` chars), `signature` (hex `HMAC-SHA256`).
-- Canonical string: `"${command.lowercase()}|$timestamp|$nonce|${mode.lowercase()}"`.
+- Canonical string: `"${command.lowercase()}|$timestamp|$nonce|${mode.lowercase()}"` (append `|pause_nightdog=false` when explicitly sending `pause_nightdog=false` with `stop`, `restart`, or `toggle`).
 - On Android 14+, call `BroadcastOptions.makeBasic().setShareIdentityEnabled(true)` if using a package-bound key.
 - Use `sendOrderedBroadcast` to receive `resultCode` (`RESULT_OK` / `RESULT_CANCELED`) and structured `resultExtras` (`ok`, `code`, `message`, `running`, `uid`, `version`, `nightdog_enabled`).
 
-See the full protocol specification in [docs/automation-and-intents.md](https://github.com/kerneldroid/Nightzuku/blob/dev/docs/automation-and-intents.md).
+See the full protocol specification in [docs/automation-and-intents.md](https://github.com/kerneldroid/Nightzuku/blob/main/docs/automation-and-intents.md).

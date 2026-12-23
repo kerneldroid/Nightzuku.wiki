@@ -11,4 +11,4 @@ Nightzuku lets compatible Android apps request elevated system access through a 
 
 Phone, tablet, Android TV, and Wear OS interfaces are available. Startup options depend on your Android version, device, and whether root is available.
 
-ADB Modules and LPE Connectors have been removed from the current development branch. Older releases may still include them.
+ADB Modules and LPE Connectors have been removed. Older releases may still include them.

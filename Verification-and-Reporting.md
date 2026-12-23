@@ -10,6 +10,6 @@ gh attestation verify ./nightzuku-vX.Y.Z-release.apk \
   --signer-workflow kerneldroid/Nightzuku/.github/workflows/release.yml
 ```
 
-To verify with a saved release bundle, add `--bundle ./nightzuku-provenance.sigstore.json`. See the [release workflow guide](https://github.com/kerneldroid/Nightzuku/blob/dev/docs/releases.md) for details.
+To verify with a saved release bundle, add `--bundle ./nightzuku-provenance.sigstore.json`. See the [release workflow guide](https://github.com/kerneldroid/Nightzuku/blob/main/docs/releases.md) for details.
 
-Use [GitHub Issues](https://github.com/kerneldroid/Nightzuku/issues) for ordinary bugs and feature requests. For vulnerabilities, follow the [private reporting policy](https://github.com/kerneldroid/Nightzuku/blob/dev/SECURITY.md).
+Use [GitHub Issues](https://github.com/kerneldroid/Nightzuku/issues) for ordinary bugs and feature requests. For vulnerabilities, use GitHub Private Vulnerability Reporting as documented in the [security policy](https://github.com/kerneldroid/Nightzuku/blob/main/SECURITY.md).
